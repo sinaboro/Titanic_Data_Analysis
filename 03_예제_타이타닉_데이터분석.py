@@ -24,6 +24,8 @@
 # | 6. 파생 변수 만들기 | 새로운 열(가족 수, 나이대, 호칭) 만들기 | `np.where`, `pd.cut`, `str.extract` |
 # | 7. 시각화 | 그래프로 한눈에 보기 | `matplotlib`, `seaborn` |
 # | 8. 인사이트 & 간단한 예측 | 분석 결과로 생존 예측 규칙 만들기 | 넘파이 비교 연산 |
+# | 10. 인사이트 확인하기 | 교안 10장 인사이트 5가지의 숫자를 직접 계산 | `pivot_table`, `crosstab` |
+# | 11. (선택) 검증하기 | 본 데이터 점수 vs 안 본 데이터 점수 | `scikit-learn` |
 
 
 # %% [markdown]
@@ -98,12 +100,12 @@ pd.set_option('display.max_columns', None)
 #   주소 형식 : https://raw.githubusercontent.com/<계정>/<저장소>/<브랜치>/<파일이름>
 DATA_URL = 'https://raw.githubusercontent.com/sinaboro/data/main/titanic_kaggle.csv'
 
-# ⚠ 같은 저장소의 titanic.csv 는 seaborn 버전(열 이름이 소문자, Name·Cabin 열 없음)이라
-#    이 예제와 열 구성이 다릅니다. 반드시 Kaggle 원본인 titanic_kaggle.csv 를 사용하세요.
+# ⚠ sinaboro/data 저장소에는 이름이 비슷한 titanic.csv(seaborn 버전 : 열 이름이 소문자, Name·Cabin 열 없음)도 있어요.
+#    이 예제와 열 구성이 다르니, 주소의 파일 이름은 반드시 titanic_kaggle.csv 로 쓰세요.
 #
-# (참고) 인터넷이 안 되는 곳에서는 titanic.csv(Kaggle 원본)를 노트북과 같은 폴더에 두고
-#        아래 줄의 # 을 지워서 사용하세요.
-# DATA_URL = 'titanic.csv'
+# (참고) 인터넷이 안 되는 곳에서는 이 저장소에 함께 들어 있는 titanic_kaggle.csv 를
+#        이 파일과 같은 폴더에 두고 아래 줄의 # 을 지워서 사용하세요.
+# DATA_URL = 'titanic_kaggle.csv'
 
 print('데이터 주소 :', DATA_URL)
 
@@ -820,3 +822,132 @@ plt.show()
 # encoding='utf-8-sig' : 엑셀에서 열어도 한글이 깨지지 않도록 하는 인코딩
 df.to_csv('titanic_clean.csv', index=False, encoding='utf-8-sig')
 print('저장 완료 : titanic_clean.csv')
+
+
+# %% [markdown]
+# ---
+# ## 10. 인사이트 확인하기 (교안 10장)
+#
+# 교안 10장의 인사이트 5가지에 나온 숫자를 **직접 계산**해 봅니다.
+# 인사이트는 새 문법이 아니라, 지금까지 배운 `groupby` · `pivot_table` · `crosstab` 을 **질문을 바꿔 가며** 쓴 결과입니다.
+#
+# 각 셀은 같은 순서로 되어 있어요.
+# 1. **질문** — 무엇이 궁금한가?
+# 2. **쪼개 보기** — 다른 변수(등급, 성별)로 나눠도 그대로인가? 칸마다 인원 수(n)는?
+# 3. **그래서?** — 숫자가 말하는 의미를 한 문장으로
+#
+# > 셀을 실행하기 전에 **결과를 먼저 예상**해 보고, 실행한 뒤 교안 10장의 숫자와 비교하세요.
+
+
+# %%
+# ──────────────────────────────────────────────
+# 10-1. 인사이트 ① 성별은 등급보다 강했다
+# ──────────────────────────────────────────────
+# 질문 : 성별과 등급 중 어느 쪽이 생존과 더 강하게 관련되어 있을까?
+sex_class = pd.pivot_table(df, index='Sex', columns='Pclass', values='Survived', aggfunc='mean')
+print((sex_class * 100).round(1))        # 생존율(%)
+
+# 같은 등급 안에서 남녀 차이 vs 같은 성별 안에서 1·3등석 차이 (%p = 퍼센트포인트)
+gap_sex = (sex_class.loc['female'] - sex_class.loc['male']) * 100   # 등급마다 (여성 - 남성)
+gap_class = (sex_class[1] - sex_class[3]) * 100                     # 성별마다 (1등석 - 3등석)
+print('같은 등급 안 남녀 차이(%p)     :', gap_sex.round(1).tolist())
+print('같은 성별 안 1·3등석 차이(%p)  :', gap_class.round(1).tolist())
+# 👉 그래서? 3등석 여성(50.0%)이 1등석 남성(36.9%)보다 많이 살았다 → 성별이 등급보다 센 요인
+
+
+# %%
+# ──────────────────────────────────────────────
+# 10-2. 인사이트 ② "어린이 먼저"에도 등급의 벽이 있었다
+# ──────────────────────────────────────────────
+# 질문 : 남자아이(Master)의 생존율 57.5% 는 모든 남자아이에게 똑같았을까?
+master = df[df['Title'] == 'Master']                                  # 남자아이만 고르기
+master_class = np.where(master['Pclass'] <= 2, '1·2등석', '3등석')    # 등급을 두 묶음으로
+print(master.groupby(master_class)['Survived'].agg(['count', 'sum', 'mean']).round(3))
+# count = 인원 수, sum = 생존자 수, mean = 생존율
+# 👉 그래서? 1·2등석 12명은 전원 생존, 3등석은 28명 중 11명(39.3%). 평균 하나가 두 집단의 차이를 가렸다
+
+
+# %%
+# ──────────────────────────────────────────────
+# 10-3. 인사이트 ③ 대가족의 비극은 3등석에 몰려 있었다
+# ──────────────────────────────────────────────
+# 질문 : 가족 수와 생존율은 어떤 모양일까? 대가족은 어떤 승객들이었을까?
+family_group = pd.cut(df['FamilySize'], bins=[0, 1, 4, 11], labels=['혼자', '2~4명', '5명 이상'])
+print(df.groupby(family_group, observed=True)['Survived'].agg(['count', 'mean']).round(3))
+
+big = df[df['FamilySize'] >= 5]                                       # 5명 이상 대가족
+print('대가족 인원 :', len(big), '명 / 그중 3등석 :', (big['Pclass'] == 3).sum(), '명')
+print('3등석 대가족 생존율 :', round(big[big['Pclass'] == 3]['Survived'].mean() * 100, 1), '%')
+# 👉 그래서? "대가족이라 위험했다"의 상당 부분은 "3등석이라 위험했다"와 겹친다
+
+
+# %%
+# ──────────────────────────────────────────────
+# 10-4. 인사이트 ④ 항구가 사람을 살린 것이 아니다 (교란 변수)
+# ──────────────────────────────────────────────
+# 질문 : C 항구의 생존율이 높은 이유는 항구 때문일까, 탄 사람들 때문일까?
+print('항구별 생존율(%)')
+print((df.groupby('Embarked')['Survived'].mean() * 100).round(1))
+print('\n항구별 1등석 비율(%)')
+print((pd.crosstab(df['Embarked'], df['Pclass'], normalize='index')[1] * 100).round(1))
+print('\n항구별 여성 비율(%)')
+print((pd.crosstab(df['Embarked'], df['Sex'], normalize='index')['female'] * 100).round(1))
+
+# 등급을 고정하고 다시 비교 — 칸마다 인원 수(count)도 꼭 함께 봅니다
+print('\n등급을 고정한 항구별 생존율과 인원 수')
+print(pd.pivot_table(df, index='Embarked', columns='Pclass', values='Survived',
+                     aggfunc=['mean', 'count']).round(2))
+# 👉 그래서? C 항구는 1등석 · 여성 비율이 높았다. 인원이 적은 칸(C 2등석 17명)은 단정하지 않는다
+
+
+# %%
+# ──────────────────────────────────────────────
+# 10-5. 인사이트 ⑤ 빈 값도 정보다
+# ──────────────────────────────────────────────
+# 질문 : 객실 번호 · 나이가 "비어 있는" 승객은 어떤 사람들일까?
+# ※ 결측치를 채우기 전의 원본 df_raw 로 확인합니다 (df 는 이미 채웠거나 Cabin 을 지웠어요)
+print('등급별 객실 번호 기록률(%)')
+print((df_raw.groupby('Pclass')['Cabin'].apply(lambda s: s.notnull().mean()) * 100).round(1))
+
+age_missing = df_raw['Age'].isnull()                                  # 나이가 비었으면 True
+print('\n나이 기록 유무별 생존율(%)')
+print((df_raw.groupby(age_missing)['Survived'].mean() * 100).round(1))   # True = 나이 없음
+print('나이가 빈', age_missing.sum(), '명 중 3등석 :', (df_raw[age_missing]['Pclass'] == 3).sum(), '명')
+# 👉 그래서? 결측은 무작위가 아니다. 무작정 dropna 하면 3등석 승객이 집중적으로 빠진다
+
+
+# %% [markdown]
+# ---
+# ## 11. (선택) 안 본 데이터로 검증하기 (교안 11장 조언 ⑤)
+#
+# 8장의 규칙은 **규칙을 만든 데이터로 채점**해서 점수가 부풀려져 있습니다.
+# 머신러닝의 결정 트리로 "본 데이터 점수"와 "안 본 데이터 점수"를 비교해 봅니다.
+# 머신러닝 과정에서 자세히 배우니, 지금은 **두 점수가 벌어진다**는 것만 보면 됩니다.
+#
+# > 이 셀은 `scikit-learn` 이 필요합니다. 없으면 `pip install scikit-learn` 으로 설치하거나 건너뛰세요.
+
+
+# %%
+# ──────────────────────────────────────────────
+# 11-1. 결정 트리 깊이별 : 훈련 정확도 vs 교차검증 정확도
+# ──────────────────────────────────────────────
+try:
+    from sklearn.model_selection import StratifiedKFold, cross_val_score
+    from sklearn.tree import DecisionTreeClassifier
+except ImportError:
+    print('scikit-learn 이 설치되어 있지 않아 건너뜁니다. (pip install scikit-learn)')
+else:
+    # 특성(입력) : 성별(여성=1) · 등급 · 가족 수 · 나이 · 요금
+    X = pd.DataFrame({'female': (df['Sex'] == 'female').astype(int), 'Pclass': df['Pclass'],
+                      'FamilySize': df['FamilySize'], 'Age': df['Age'], 'Fare': df['Fare']})
+    y = df['Survived']
+    # 5-fold 교차검증 : 데이터를 5조각으로 나눠, 4조각으로 배우고 남은 1조각(안 본 데이터)으로 채점 × 5번
+    cv = StratifiedKFold(5, shuffle=True, random_state=42)
+    for depth in [2, 3, 4, 6, None]:                                  # None = 깊이 제한 없음
+        model = DecisionTreeClassifier(max_depth=depth, random_state=0)
+        train_acc = model.fit(X, y).score(X, y)                       # 본 데이터로 채점
+        valid_acc = cross_val_score(model, X, y, cv=cv).mean()        # 안 본 데이터로 채점
+        name = '제한 없음' if depth is None else depth
+        print(f'깊이 {name!s:>5} : 훈련 {train_acc:.1%}  |  검증 {valid_acc:.1%}')
+# 👉 그래서? 깊이 제한이 없는 트리는 본 데이터에서 98% 를 맞히지만, 안 본 데이터에서는
+#    "여성 = 생존" 한 줄 규칙(78.7%)과 비슷하다. 외워서 푼 것이지 이해한 것이 아니다

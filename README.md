@@ -8,10 +8,10 @@
 
 | 파일 | 설명 |
 |---|---|
-| [`타이타닉_데이터분석_교안.pdf`](타이타닉_데이터분석_교안.pdf) | **통합 교안** (37쪽). 본문 1~9장 + 해설, 10장 인사이트 5가지, 11장 데이터 분석 조언, 부록 A 실습 정답, 부록 B FAQ |
-| `03_예제_타이타닉_데이터분석.ipynb` / `.py` | 교안 1~9장 코드가 같은 번호 순서로 들어 있는 예제 |
-| `04_실습문제_타이타닉.ipynb` / `.py` | 실습 15문제 (기초 5 · 중급 6 · 도전 4) — 정답은 교안 부록 A |
-| `titanic_kaggle.csv`, `titanic.csv` | Kaggle 원본 데이터 (두 파일 내용 동일, 오프라인 실행용) |
+| [`타이타닉_데이터분석_교안.pdf`](타이타닉_데이터분석_교안.pdf) | **통합 교안** (39쪽). 본문 1~9장 + 해설, 10장 인사이트 5가지, 11장 데이터 분석 조언, 부록 A 실습 정답, 부록 B FAQ |
+| `03_예제_타이타닉_데이터분석.ipynb` / `.py` | 교안 1~11장 코드가 같은 번호 순서로 들어 있는 예제 (10장 인사이트 숫자를 직접 계산하는 셀 10-1 ~ 10-5, 11장 검증 셀 포함) |
+| `04_실습문제_타이타닉.ipynb` / `.py` | 실습 18문제 (기초 5 · 중급 6 · 도전 4 · **인사이트 3** : 쪼개 보기 · 교란 변수 찾기 · 인사이트 문장 쓰기) — 정답은 교안 부록 A |
+| `titanic_kaggle.csv`, `titanic.csv` | Kaggle 원본 데이터 (두 파일 내용 동일, 오프라인 실행용). ※ `sinaboro/data` 저장소의 `titanic.csv` 는 열 구성이 다른 seaborn 버전이니 주소에는 `titanic_kaggle.csv` 를 쓰세요 |
 | `handout_src/` | 교안 PDF 소스 — `handout.html`(본문), `build.py`(그림 생성 + PDF 인쇄), `figures/` |
 
 ## 교안에서 다루는 인사이트 5가지 (10장)
@@ -28,8 +28,15 @@
 
 ## 실행 환경
 
+**Python 3.12** 와 VS Code 기준입니다.
+
 ```bash
 pip install numpy pandas matplotlib seaborn
+pip install ipykernel        # .ipynb 를 VS Code 에서 실행할 때 (Jupyter 확장도 설치)
+pip install scikit-learn     # (선택) 예제 11장 검증 셀
 ```
 
-예제 코드는 데이터를 `https://raw.githubusercontent.com/sinaboro/data/main/titanic_kaggle.csv`에서 바로 내려받습니다. 인터넷이 안 되면 `DATA_URL = 'titanic.csv'`로 바꿔 쓰세요.
+- `.py` : VS Code 에서 `# %%` 줄 위의 **Run Cell** 을 눌러 셀 하나씩 실행해요.
+- `.ipynb` : VS Code 오른쪽 위 **커널 선택** 에서 Python 3.12 를 고르거나, 구글 코랩에 업로드해서 실행해요.
+
+예제 코드는 데이터를 `https://raw.githubusercontent.com/sinaboro/data/main/titanic_kaggle.csv`에서 바로 내려받습니다. 인터넷이 안 되면 이 저장소의 `titanic_kaggle.csv` 를 같은 폴더에 두고 `DATA_URL = 'titanic_kaggle.csv'`로 바꿔 쓰세요.

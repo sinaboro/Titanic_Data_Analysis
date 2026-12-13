@@ -88,14 +88,15 @@
       <li>각 장별 예제 코드 · 실행 결과 · 생각해보기와 해설</li>
       <li>타이타닉 데이터에서 찾은 인사이트 5가지 (10장)</li>
       <li>이 학습을 바탕으로 한 데이터 분석 조언 7가지 (11장)</li>
-      <li>부록: 실습문제 15개 정답, 자주 묻는 질문</li>
+      <li>부록: 실습문제 18개 정답(인사이트 쓰기 3문제 포함), 자주 묻는 질문</li>
     </ul>
     <div class="meta">
       <b>대상</b><span>넘파이·판다스 기초 수업을 마친 수강생</span>
       <b>수업 시간</b><span>4교시 (50분 × 4, 약 4시간)</span>
       <b>데이터</b><span>titanic_kaggle.csv — Kaggle 원본, 승객 891명, 12개 열</span>
       <b>코드</b><span>03_예제_타이타닉_데이터분석 · 04_실습문제_타이타닉 (.py / .ipynb)</span>
-      <b>필요 패키지</b><span>numpy, pandas, matplotlib, seaborn</span>
+      <b>실행 환경</b><span>Python 3.12 · VS Code (또는 구글 코랩)</span>
+      <b>필요 패키지</b><span>numpy, pandas, matplotlib, seaborn (11장 검증 셀만 scikit-learn)</span>
     </div>
     <div class="foot">github.com/sinaboro/Titanic_Data_Analysis</div>
   </div>
@@ -155,13 +156,20 @@
 <table>
   <tr><th>파일</th><th>설명</th></tr>
   <tr><td>titanic_kaggle.csv</td><td>분석할 데이터(Kaggle 원본). 예제는 깃허브에서 바로 내려받으므로, 인터넷이 안 될 때만 예제와 같은 폴더에 두고 사용</td></tr>
-  <tr><td>03_예제_타이타닉_데이터분석 .ipynb / .py</td><td>교안 1~9장 코드가 같은 번호 순서로 들어 있는 예제. 주석이 자세히 달려 있음</td></tr>
-  <tr><td>04_실습문제_타이타닉 .ipynb / .py</td><td>15개 실습 문제 (기초 5 · 중급 6 · 도전 4). 정답은 부록 A</td></tr></table>
+  <tr><td>03_예제_타이타닉_데이터분석 .ipynb / .py</td><td>교안 1~11장 코드가 같은 번호 순서로 들어 있는 예제. 10장 인사이트 숫자를 직접 계산하는 셀(10-1 ~ 10-5)과 11장 검증 셀(선택) 포함. 주석이 자세히 달려 있음</td></tr>
+  <tr><td>04_실습문제_타이타닉 .ipynb / .py</td><td>18개 실습 문제 (기초 5 · 중급 6 · 도전 4 · 인사이트 3). 정답은 부록 A</td></tr></table>
 <div class="box key"><b>공부하는 방법</b>
 <ul>
   <li>교안에서 개념을 읽고 → 예제 코드에서 같은 번호의 셀을 실행하고 → 결과를 교안의 표·그래프와 비교하세요.</li>
   <li>코드를 실행하기 전에 <b>"결과가 어떻게 나올까?"</b>를 먼저 예상해 보세요. 예측 → 실행 → 비교를 거치면 훨씬 오래 기억합니다.</li>
-  <li>주피터 노트북(.ipynb)으로 보는 것을 추천합니다. .py 파일은 VS Code 등에서 <code># %%</code> 셀 단위로 실행할 수 있습니다.</li>
+  <li>10장 인사이트는 읽기만 하지 말고, 예제 10-1 ~ 10-5 셀을 실행해 숫자를 직접 확인한 뒤 실습 16 ~ 18번(인사이트 쓰기)을 풀어 보세요.</li>
+</ul></div>
+<div class="box note"><b>실행 방법 (Python 3.12 · VS Code 기준)</b>
+<ul>
+  <li><b>.py 파일</b> : VS Code에 Python 확장을 설치하고 파일을 열면 <code># %%</code> 줄 위에 <b>Run Cell</b>이 보입니다. 눌러서 셀 하나씩 실행하세요 (Shift + Enter도 가능).</li>
+  <li><b>.ipynb 파일</b> : VS Code에 Jupyter 확장을 설치하고, 터미널에서 <code>pip install ipykernel</code>을 한 번 실행합니다. 파일을 연 뒤 오른쪽 위 <b>커널 선택</b>에서 Python 3.12(또는 만든 가상 환경)를 고르세요.</li>
+  <li><b>구글 코랩</b> : colab.research.google.com → 파일 → 노트북 업로드로 .ipynb를 올리면 설치 없이 바로 실행됩니다.</li>
+  <li>패키지 설치 : <code>pip install numpy pandas matplotlib seaborn</code> (11장 검증 셀까지 해 보려면 <code>scikit-learn</code>도)</li>
 </ul></div>
 <h2>0-4. 권장 진행 순서</h2>
 <table>
@@ -171,8 +179,10 @@
   <tr><td>3교시</td><td>5장 다변수 분석, 6장 파생 변수</td><td>50분</td><td>정규식은 가볍게</td></tr>
   <tr><td>4교시</td><td>7장 시각화, 8~11장 예측·인사이트·조언</td><td>50분</td><td>실습문제는 남은 시간 또는 과제</td></tr>
 </table>
+<p><b>혼자 공부할 때</b>는 교시 구분 없이 장 순서대로 진행하세요. 예제 실행과 실습 18문제까지 대략 6 ~ 8시간이면 충분합니다. 하루에 끝내려 하지 말고 "1~4장 / 5~7장 / 8~11장 + 실습"처럼 나눠도 좋습니다.</p>
 <div class="box warn"><b>시작 전 체크리스트</b>
 <ul>
+  <li>Python 3.12 확인: 터미널에서 <code>python --version</code> → <code>Python 3.12.x</code></li>
   <li>패키지 설치 확인: <code>pip install pandas numpy matplotlib seaborn</code></li>
   <li>브라우저에서 데이터 주소가 열리는지 확인: <code>https://raw.githubusercontent.com/sinaboro/data/main/titanic_kaggle.csv</code></li>
   <li>구글 코랩은 첫 실행 때 나눔고딕 글꼴이 자동 설치(약 10~20초)됩니다.</li>
@@ -617,18 +627,19 @@ pred2 = np.where((is_female &amp; ~is_poor_bigfam) | is_rich_boy, 1, 0)
   <tr><td>KeyError: 'age'</td><td>열 이름 오타 (대소문자 구분!)</td><td>'Age'처럼 정확히 입력</td></tr>
   <tr><td>ValueError: The truth value of a Series is ambiguous</td><td>조건에 and / or 사용</td><td><code>&amp;</code>, <code>|</code>와 괄호 사용</td></tr>
 </table>
-<div class="box key"><b>다음 할 일</b> <code>04_실습문제_타이타닉</code>의 15문제를 풀어 보세요. 문제마다 힌트와 참고할 장 번호, 확인용 정답 값이 적혀 있고, 모범 답안은 부록 A에 있습니다.</div>
+<div class="box key"><b>다음 할 일</b> <code>04_실습문제_타이타닉</code>의 18문제를 풀어 보세요. 문제마다 힌트와 참고할 장 번호, 확인용 정답 값이 적혀 있고, 모범 답안은 부록 A에 있습니다. 16 ~ 18번(인사이트)은 10·11장을 읽은 뒤에 푸세요.</div>
 
 <!-- ───────────── 10장 인사이트 ───────────── -->
 <h1><span class="no">10</span>타이타닉 데이터가 알려 준 인사이트 5가지</h1>
 <p class="lead"><b>사실</b>은 "여성 생존율 74%"처럼 숫자 그 자체이고, <b>인사이트</b>는 여러 사실을 엮어 "그래서 무엇을 뜻하는가"를 말하는 것입니다. 아래 다섯 가지는 지금까지 배운 groupby·pivot_table·crosstab만으로 찾을 수 있습니다. 숫자는 모두 891명 전체 데이터(교안 3장 방식으로 결측치 처리) 기준입니다.</p>
+<div class="box note"><b>직접 확인해 보세요</b> 예제 코드의 <b>10-1 ~ 10-5</b> 셀이 아래 인사이트 ① ~ ⑤의 숫자를 차례로 계산합니다. 읽기 전에 셀을 실행해 숫자를 먼저 보고, "나라면 어떤 의미로 읽을까?"를 한 줄 적어 본 뒤 교안의 <b>그래서?</b>와 비교하면 훨씬 잘 남습니다.</div>
 
 <div class="insight">
 <h2><span class="num">①</span> 성별은 등급보다 강했다 — "누구인가"가 "얼마를 냈는가"를 이겼다</h2>
 <figure><img src="figures/ins1_sex_class.png" style="max-width:80%"></figure>
 <p>1등석 남성의 생존율은 <b>36.9%</b>, 3등석 여성은 <b>50.0%</b>입니다. 가장 비싼 표를 산 남성보다 가장 싼 표를 산 여성이 더 많이 살았습니다. 같은 등급 안에서 남녀 차이는 37~76%p인데, 같은 성별 안에서 1·3등석 차이는 23~47%p입니다. 상관계수도 성별(+0.54)이 등급(-0.34)보다 큽니다.</p>
 <div class="so"><b>그래서?</b> 생존을 가른 1순위 규칙은 "여성 먼저"라는 사회적 규범이었고, 돈(등급)은 그 규칙 안에서 두 번째로 작동했습니다. 예측 규칙 1(여성 = 생존)이 단 한 줄로 78.7%를 맞힌 이유입니다.</div>
-<p><b>배운 기술</b> : <code>pivot_table(index='Sex', columns='Pclass')</code> — 두 변수를 함께 놓아야 어느 쪽이 더 센지 보입니다.</p>
+<p><b>배운 기술</b> : <code>pivot_table(index='Sex', columns='Pclass')</code> — 두 변수를 함께 놓아야 어느 쪽이 더 센지 보입니다. <span style="color:var(--muted)">(예제 10-1)</span></p>
 </div>
 
 <div class="insight">
@@ -636,7 +647,7 @@ pred2 = np.where((is_female &amp; ~is_poor_bigfam) | is_rich_boy, 1, 0)
 <figure><img src="figures/ins2_children.png" style="max-width:80%"></figure>
 <p>1·2등석 남자아이(Master)는 <b>12명 전원(100%)</b> 살아남았지만, 3등석 남자아이는 28명 중 11명(<b>39.3%</b>)만 살았습니다. 여성도 1·2등석은 92~97%였지만 3등석은 50%에 그쳤습니다. 규범은 모두에게 똑같이 적용되지 않았습니다.</p>
 <div class="so"><b>그래서?</b> 전체 평균("Master 생존율 57.5%")은 서로 전혀 다른 두 집단(100% vs 39%)을 섞어 놓은 숫자였습니다. <b>평균 하나로 집단을 설명하면 그 안의 불평등이 지워집니다.</b> 3등석 객실은 배 아래쪽에 있어 갑판까지 거리가 멀었고, 구명보트에 접근할 기회 자체가 적었던 것으로 해석할 수 있습니다.</div>
-<p><b>배운 기술</b> : <code>str.extract</code>로 만든 Title 파생 변수 + <code>groupby</code> — 파생 변수가 없었다면 "남자아이"라는 집단 자체를 볼 수 없었습니다.</p>
+<p><b>배운 기술</b> : <code>str.extract</code>로 만든 Title 파생 변수 + <code>groupby</code> — 파생 변수가 없었다면 "남자아이"라는 집단 자체를 볼 수 없었습니다. <span style="color:var(--muted)">(예제 10-2)</span></p>
 </div>
 
 <div class="insight">
@@ -644,7 +655,7 @@ pred2 = np.where((is_female &amp; ~is_poor_bigfam) | is_rich_boy, 1, 0)
 <figure><img src="figures/ins3_family.png"></figure>
 <p>혼자 탄 승객 30.4%, 2~4명 가족 57.9%, 5명 이상 대가족 16.1%로 <b>역U자</b> 모양입니다. 그런데 5명 이상 대가족 62명 중 <b>54명(87%)이 3등석</b>이었고, 이들의 생존율은 <b>7.4%</b>에 불과했습니다.</p>
 <div class="so"><b>그래서?</b> 작은 가족은 서로 챙기며 함께 보트로 이동할 수 있었지만, 대가족은 흩어진 가족을 모두 찾다가 탈출 시간을 놓쳤을 가능성이 큽니다. 그리고 "대가족이라 위험했다"의 상당 부분은 "3등석이라 위험했다"와 겹칩니다. 숫자 하나(FamilySize)가 실제로는 두 가지 이야기(가족 규모 + 등급)를 함께 담고 있습니다.</div>
-<p><b>배운 기술</b> : <code>pd.cut</code>으로 구간 만들기 + <code>pivot_table</code>로 등급과 교차 — 관계가 직선이 아닐 때는 구간으로 나눠 보세요.</p>
+<p><b>배운 기술</b> : <code>pd.cut</code>으로 구간 만들기 + <code>pivot_table</code>로 등급과 교차 — 관계가 직선이 아닐 때는 구간으로 나눠 보세요. <span style="color:var(--muted)">(예제 10-3)</span></p>
 </div>
 
 <div class="insight">
@@ -652,7 +663,7 @@ pred2 = np.where((is_female &amp; ~is_poor_bigfam) | is_rich_boy, 1, 0)
 <figure><img src="figures/ins4_port.png"></figure>
 <p>C(셰르부르) 승객의 생존율은 55.4%로 S(사우샘프턴) 33.9%보다 높습니다. 그런데 C 승객은 <b>51%가 1등석, 43%가 여성</b>이었고, S 승객은 1등석 20%, 여성 32%였습니다. 즉 C 항구의 높은 생존율은 대부분 "누가 탔는가"의 차이입니다. 등급을 고정하고 보면 차이가 크게 줄어듭니다. 다만 등급을 고정해도 C가 조금 더 높은 부분(예: 3등석 38% vs 19%)은 성별 구성 차이와 작은 표본(C 2등석은 17명뿐)이 섞인 결과라, 단정할 수 없습니다.</p>
 <div class="so"><b>그래서?</b> "C 항구에서 타면 산다"는 틀린 결론입니다. 두 변수가 함께 움직일 때는 <b>둘 다에 영향을 주는 제3의 변수(교란 변수)</b>가 있는지 먼저 의심해야 합니다. 그리고 집단을 잘게 나눌수록 각 칸의 인원 수(n)를 꼭 함께 확인해야 합니다.</div>
-<p><b>배운 기술</b> : <code>crosstab(normalize='index')</code>로 구성 비율 보기 + <code>pivot_table</code>로 조건 고정하기</p>
+<p><b>배운 기술</b> : <code>crosstab(normalize='index')</code>로 구성 비율 보기 + <code>pivot_table</code>로 조건 고정하기 <span style="color:var(--muted)">(예제 10-4)</span></p>
 </div>
 
 <div class="insight">
@@ -660,7 +671,7 @@ pred2 = np.where((is_female &amp; ~is_poor_bigfam) | is_rich_boy, 1, 0)
 <figure><img src="figures/ins5_missing.png"></figure>
 <p>객실 번호(Cabin)가 기록된 승객은 생존율 66.7%, 기록이 없는 승객은 30.0%입니다. 하지만 이것은 객실 번호가 사람을 살린 것이 아닙니다. 1등석은 <b>81%</b>가 객실 번호가 기록됐지만 3등석은 <b>2.4%</b>뿐입니다. 나이(Age)도 마찬가지로, 나이 기록이 없는 승객의 생존율(29.4%)이 있는 승객(40.6%)보다 낮은데, 나이 기록이 없는 177명 중 <b>136명(77%)이 3등석</b>입니다.</p>
 <div class="so"><b>그래서?</b> 결측치는 무작위로 생기지 않습니다. <b>"누구의 정보가 기록되었는가" 자체가 그 사람의 사회적 위치를 보여 줍니다.</b> 그래서 결측치를 무작정 지우면(dropna) 3등석 승객이 집중적으로 빠져 결과가 1등석 쪽으로 기울고, HasCabin처럼 "비어 있음"을 하나의 변수로 만들면 오히려 예측에 도움이 됩니다.</div>
-<p><b>배운 기술</b> : <code>isnull()</code>로 결측 여부를 0/1 변수로 만들고 → <code>groupby</code>로 결측 집단의 특징 비교</p>
+<p><b>배운 기술</b> : <code>isnull()</code>로 결측 여부를 0/1 변수로 만들고 → <code>groupby</code>로 결측 집단의 특징 비교 <span style="color:var(--muted)">(예제 10-5)</span></p>
 </div>
 
 <div class="box key"><b>다섯 인사이트를 한 문장으로</b> 타이타닉의 생존은 운이 아니라 <b>"성별 → 등급 → 나이·가족 구성"</b> 순서의 구조를 따랐고, 겉으로 보이는 다른 요인(항구, 객실 기록)의 상당 부분은 이 구조가 다른 모습으로 드러난 것이었습니다.</div>
@@ -696,7 +707,7 @@ pred2 = np.where((is_female &amp; ~is_poor_bigfam) | is_rich_boy, 1, 0)
 <div class="advice-step"><div class="n">5</div><div>
 <h3>기준선과 비교하고, 안 본 데이터로 검증하세요</h3>
 <p>"모두 사망" 규칙도 61.6%를 맞힙니다. 그러니 82%라는 숫자는 기준선보다 약 21%p 나아졌다는 뜻으로 읽어야 합니다. 또 규칙을 만든 데이터로 채점하면 점수가 부풀려집니다. 아래 그림은 결정 트리를 점점 복잡하게 만들었을 때입니다. 깊이 제한이 없는 트리는 <b>본 데이터에서 98%</b>를 맞히지만, <b>안 본 데이터에서는 78.7%</b>로 단순한 "여성 = 생존" 규칙(78.7%)과 같은 수준입니다. 외워서 푼 것이지 이해한 것이 아닙니다.</p>
-<figure><img src="figures/adv_overfit.png" style="max-width:78%"><figcaption>그림 11-1. 결정 트리 깊이별 훈련 정확도 vs 5-fold 교차검증 정확도 (특성: 성별·등급·가족 수·나이·요금)</figcaption></figure>
+<figure><img src="figures/adv_overfit.png" style="max-width:78%"><figcaption>그림 11-1. 결정 트리 깊이별 훈련 정확도 vs 5-fold 교차검증 정확도 (특성: 성별·등급·가족 수·나이·요금) — 예제 11-1 셀(선택, scikit-learn 필요)로 직접 확인할 수 있습니다</figcaption></figure>
 <p><b>실천</b> : 모든 결과에 "무엇과 비교해서?"를 붙이세요. 예측을 한다면 데이터를 훈련/검증으로 나누고(<code>train_test_split</code>, <code>cross_val_score</code>), 단순한 모델이 비슷한 성능이면 단순한 쪽을 고르세요.</p>
 </div></div>
 
@@ -790,6 +801,35 @@ my_pred = np.where(my_rule, 1, 0)
 (my_pred == data['Survived'].values).mean()</pre>
 <p>결과 : 82.3% (예시 답안. 78.7%를 넘기면 성공)</p>
 
+<h2>인사이트 (16 ~ 18)</h2>
+<h3>문제 16. 쪼개 보기</h3>
+<pre>data['Child'] = np.where(data['Age'] &lt; 10, '10세 미만', '10세 이상')
+pd.pivot_table(data, index='Child', columns='Pclass', values='Survived',
+               aggfunc=['mean', 'count']).round(3)</pre>
+<table>
+  <tr><th>나이</th><th class="n">1등석</th><th class="n">2등석</th><th class="n">3등석</th></tr>
+  <tr><td>10세 미만</td><td class="n">66.7% (3명)</td><td class="n">100% (17명)</td><td class="n">45.2% (42명)</td></tr>
+  <tr><td>10세 이상</td><td class="n">62.9% (213명)</td><td class="n">41.9% (167명)</td><td class="n">22.3% (449명)</td></tr>
+</table>
+<p>결과 : 2·3등석에서는 아이가 어른보다 생존율이 높아 "아이 먼저"가 유지됩니다. 하지만 3등석 아이는 절반도 살지 못했고, <b>1등석 아이는 3명뿐</b>이라 비교할 수 없습니다(20명 미만 칸 : 1등석 10세 미만, 2등석 10세 미만).</p>
+<h3>문제 17. 교란 변수 찾기</h3>
+<pre>data['Alone'] = np.where(data['FamilySize'] == 1, '혼자', '가족과')
+pd.crosstab(data['Alone'], data['Sex'], normalize='index').round(3)          <span class="c"># 성별 비율</span>
+pd.pivot_table(data, index='Alone', columns='Sex', values='Survived', aggfunc='mean').round(3)</pre>
+<table>
+  <tr><th>탑승</th><th class="n">인원</th><th class="n">전체 생존율</th><th class="n">남성 비율</th><th class="n">여성 생존율</th><th class="n">남성 생존율</th></tr>
+  <tr><td>혼자</td><td class="n">537</td><td class="n">30.4%</td><td class="n">76.5%</td><td class="n">78.6%</td><td class="n">15.6%</td></tr>
+  <tr><td>가족과</td><td class="n">354</td><td class="n">50.6%</td><td class="n">46.9%</td><td class="n">71.3%</td><td class="n">27.1%</td></tr>
+</table>
+<p>결과 : 혼자 탄 승객의 76.5%가 남성이었습니다. 같은 성별끼리 비교하면 <b>여성은 오히려 혼자 탄 쪽이 높고</b>, 남성만 혼자 탄 쪽이 낮습니다.</p>
+<h3>문제 18. 인사이트 한 문단 (예시 답안 — 문제 17로 쓴 경우)</h3>
+<div class="box key">
+<p><b>사실</b> : 혼자 탄 승객(537명)의 생존율은 30.4%로 가족과 탄 승객(354명) 50.6%보다 낮았지만, 혼자 탄 승객의 76.5%가 남성이었다. 성별을 나눠 보면 여성은 혼자 78.6% · 가족과 71.3%, 남성은 혼자 15.6% · 가족과 27.1%였다.</p>
+<p><b>그래서?</b> "혼자라서 위험했다"는 차이의 상당 부분은 혼자 탄 사람이 대부분 남성이었다는 <b>구성 차이</b>로 설명된다. 혼자 탄 것과 낮은 생존율의 관련은 남성에게서만 보인다.</p>
+<p><b>조심할 점</b> : 등급도 섞여 있을 수 있으므로(교란 변수), 등급까지 나눠 보기 전에는 "혼자 타서 살아남지 못했다"고 인과처럼 말할 수 없다.</p>
+</div>
+<p>채점 기준 : ① 숫자에 인원 수가 함께 있다 ② "그래서?"가 숫자를 되풀이하지 않고 의미를 말한다 ③ 인원이 적은 칸 · 교란 변수 · 상관 ≠ 인과 중 하나를 짚었다. 세 가지를 갖추면 정답입니다.</p>
+
 <!-- ───────────── 부록 B ───────────── -->
 <h1><span class="no">B</span>부록 B. 자주 묻는 질문</h1>
 <table>
@@ -800,6 +840,8 @@ my_pred = np.where(my_rule, 1, 0)
   <tr><td>barplot 막대 위의 검은 선은 뭔가요?</td><td>신뢰구간(오차 막대)입니다. 수업에서는 <code>errorbar=None</code>으로 숨겼습니다.</td></tr>
   <tr><td>82%면 좋은 모델인가요?</td><td>기준선(61.6%)보다 높으니 의미는 있지만, 같은 데이터로 평가해서 낙관적인 값입니다. 11장 조언 ⑤처럼 훈련/검증을 나눠 평가해야 합니다.</td></tr>
   <tr><td><code>inplace=True</code>는 왜 쓰면 안 되나요?</td><td>판다스 3부터 Copy-on-Write가 기본이라 <code>df["열"].fillna(..., inplace=True)</code>는 원본을 바꾸지 않습니다. 대입 방식이 가장 확실합니다.</td></tr>
+  <tr><td>그래프를 그릴 때 <code>vert: bool was deprecated</code> 경고가 나와요</td><td>오류가 아니라 안내입니다. matplotlib이 새 버전으로 바뀌면서 seaborn 상자 그림에서 나오는 메시지예요. 그래프는 정상으로 그려지니 무시해도 됩니다.</td></tr>
+  <tr><td>.ipynb 파일을 VS Code에서 열었는데 실행이 안 돼요</td><td>Jupyter 확장과 <code>ipykernel</code>이 필요합니다. <code>pip install ipykernel</code> 후 오른쪽 위 커널 선택에서 Python 3.12를 고르세요(0-3 실행 방법).</td></tr>
   <tr><td>사실과 인사이트는 어떻게 다른가요?</td><td>사실은 "여성 생존율 74%", 인사이트는 "3등석 여성이 1등석 남성보다 많이 살았다 → 성별이 등급보다 강한 요인"처럼 여러 사실을 엮어 의미를 말하는 것입니다(10장).</td></tr></table>
 
 </body>
