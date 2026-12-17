@@ -771,7 +771,7 @@ data['Age'].isnull().sum()   <span class="c"># 0</span></pre>
 <h3>문제 9. 조건 필터링</h3>
 <pre>data[data['Age'] &lt; 10]['Survived'].mean()    <span class="c"># 10 세 미만</span>
 data[data['Age'] &gt;= 10]['Survived'].mean()   <span class="c"># 10 세 이상</span></pre>
-<p>결과 : 10세 미만 61.3%, 10세 이상 36.7%</p>
+<p>결과 : 10세 미만 61.3%, 10세 이상 36.7% (문제 8 에서 Age 를 채운 뒤의 값. 채우지 않고 계산하면 나이를 모르는 177명이 빠져 10세 이상이 38.7% 로 나옵니다)</p>
 <h3>문제 10. 피벗 테이블</h3>
 <pre>pd.pivot_table(data, index='Sex', columns='Pclass', values='Survived', aggfunc='mean')</pre>
 <p>결과 : 최고: 1등석 여성 96.8%, 최저: 3등석 남성 13.5%</p>
